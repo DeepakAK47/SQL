@@ -1,7 +1,6 @@
-# DML commands 
+### DML COMMANDS
 
-Q. create a database and form a table with proper table
-
+Q. create a database for staong data of company
 create database company_data
 show databases
 use company_data
@@ -58,3 +57,50 @@ Q. Delete deepak row
 delete from employ
 where emp_name = 'Deepak Singh'
 select * from employ
+
+select *from employ
+where salary between 2000000 and 2500000
+
+
+show tables
+show databases
+use company_data
+show tables
+alter
+SELECT * FROM `smartphones_cleaned_v6 (1)`;
+
+-- rename the table name
+RENAME TABLE `smartphones_cleaned_v6 (1)` TO phone_data;
+describe phone_data
+select *from phone_data;
+
+-- find phone with rating > 80 ans price < 25000
+select *from phone_data 
+where rating > 80 and price < 25000
+
+
+-- find all samsung phone where ram > 8gb
+select *from phone_data
+where brand_name='samsung' and ram_capacity > 8
+
+-- find all samsung phones with snapdragon processor
+select * from phone_data
+where processor_brand='snapdragon'
+where 
+select* from phone_data
+
+
+-- find distinct brand who sell phone with price > 50000
+select distinct(brand_name) from phone_data
+where price > 50000
+
+
+-- show all the phone which has the following processor 
+select *from phone_data
+where processor_brand in ('snapdragon','exynos','dimensity')
+select * from phone_data
+
+
+-- all those phone are not in thsese processor
+	select *from phone_data
+	where processor_brand not in ('snapdragon','exynos','dimensity')
