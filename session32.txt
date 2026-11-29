@@ -1,4 +1,5 @@
-### DML COMMANDS
+
+-- DML commands 
 
 Q. create a database for staong data of company
 create database company_data
@@ -104,3 +105,64 @@ select * from phone_data
 -- all those phone are not in thsese processor
 	select *from phone_data
 	where processor_brand not in ('snapdragon','exynos','dimensity')
+
+
+--  USE OF UPDATE COMMAND
+show databases
+use company_data
+show tables
+select distinct processor_brand
+from phone_data
+
+-- update processor_brand snapdragon to deepka Singh
+set sql_safe_updates = 0;
+update company_data.phone_data
+set processor_brand = 'Deepak Singh'
+where processor_brand = 'snapdragon';
+set sql_safe_updates = 1;
+
+select distinct processor_brand
+from phone_data
+select * from phone_data
+
+-- name of all the phone where the price is > 200000
+select brand_name from phone_data
+where price > 200000;
+
+-- deleting all the phone whose price is greater than 200000
+set sql_safe_updates = 0;
+delete from phone_data
+where price > 200000;
+set sql_safe_updates = 1;
+
+
+select brand_name from phone_data
+where price > 200000
+
+-- find the name of the model where price is max
+select max(price) from phone_data 
+select brand_name,price
+from phone_data
+where price = (select max(price) from phone_data)
+
+-- find the cost of the samsung costlier phone
+select price,brand_name,model
+from phone_data
+where brand_name = 'samsung' and 
+price = (
+select max(price) from phone_data
+where brand_name = 'samsung'
+);
+select * from phone_data
+
+-- find the abg price of the apple phone
+select sum(price) from phone_data
+where brand_name = 'apple'
+
+-- find total number of oneplus phones
+select count(*) from phone_data
+where brand_name = 'oneplus';
+
+-- find total number of unique phones
+select count(distinct(brand_name)) from phone_data
+
