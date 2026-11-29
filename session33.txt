@@ -1,0 +1,17 @@
+-- use of sorting, group by, having clause
+
+-- find top 5 samsung phones with biggest screen
+use company_data
+select model,screen_size from phone_data
+where brand_name = 'samsung'
+order by screen_size desc
+limit 5
+
+-- find top five phone having maximum number of camras
+select brand_name, model,num_rear_cameras + num_front_cameras as 'total_cameras'
+from phone_data
+order by total_cameras desc
+limit 5
+
+-- ppi = resolution_width + resolution_height + screen_size
+
