@@ -1,4 +1,4 @@
--- use of sorting, group by, having clause
+-- use of sorting
 
 -- find top 5 samsung phones with biggest screen
 use company_data
@@ -14,4 +14,63 @@ order by total_cameras desc
 limit 5
 
 -- ppi = resolution_width + resolution_height + screen_size
+select brand_name,resolution_width+resolution_height+screen_size as 'ppi'
+from phone_data
+order by ppi desc
+limit 5
+
+-- ppi in ascending order
+select brand_name,resolution_width+resolution_height+screen_size as 'ppi'
+from phone_data
+order by ppi asc
+limit 5
+
+-- find the phone with second largest battery_capacity
+select brand_name,battery_capacity from phone_data
+order by battery_capacity desc
+limit 1,1
+
+-- find the name and rating of the worst rated apple phones
+select brand_name,rating from phone_data
+where brand_name = 'apple'
+order by rating asc
+limit 0,1
+
+-- sort phone alphabatically then on the basis of rating in desc order
+select brand_name,rating from phone_data
+order by brand_name asc, rating desc
+
+
+-- use of group by command
+ 
+ -- group smart_phones by brand_name and get count,avg price,max rating,avg screen,avg battery capacity
+ select brand_name,
+ count(*) as 'no. Phones',
+ avg(price) as 'avg price',
+ max(rating) as 'avg rating',
+ avg(screen_size) as 'avg screen',
+ avg(battery_capacity) as 'avg battery',
+ count(has_nfc=True)           -- DOUBT
+ from phone_data	
+ group by brand_name
+ order by count(*) desc
+ 
+
+-- group smartphones whether thay have nfc and get the avg price and rating
+select has_nfc,
+count(*) as 'number',
+avg(price),
+avg(rating)
+from phone_data
+group by has_nfc
+
+
+-- group smart phones by extended memory available and get the avg price
+select extended_memory_available,
+count(*),
+avg(price)
+from phone_data
+group by extended_memory_available 
+
+-- group smart_phones by brand and processor brand and get the count of models and the avg primary camera resolution
 
