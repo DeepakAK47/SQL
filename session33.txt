@@ -38,7 +38,8 @@ limit 0,1
 
 -- sort phone alphabatically then on the basis of rating in desc order
 select brand_name,rating from phone_data
-order by brand_name asc, rating desc
+order by brand_name asc, rating desc   -- IMP
+
 
 
 -- use of group by command
@@ -67,10 +68,74 @@ group by has_nfc
 
 -- group smart phones by extended memory available and get the avg price
 select extended_memory_available,
-count(*),
+count(*), --IMP
 avg(price)
 from phone_data
 group by extended_memory_available 
 
 -- group smart_phones by brand and processor brand and get the count of models and the avg primary camera resolution
+select brand_name,processor_brand,
+count(*) as 'models',
+avg(primary_camera_rear)
+from phone_data
+group by brand_name,processor_brand
+
+-- find top 5 most costly brand
+select brand_name ,
+max(price) as "max_price"
+from phone_data
+group by brand_name
+order by max_price desc
+limit 5
+
+-- which brands make the smallest screen smartphones
+select brand_name,
+min(screen_size) as "screen"
+from phone_data 
+group by brand_name
+order by screen asc
+limit 1
+
+-- avg price of 5g phone and non 5g phone
+select has_5g,
+avg(price)
+from phone_data
+group by has_5g
+
+-- group smart phone by the brand and find the brand_name with the highest models that have both NFC and IR blaster
+select brand_name,
+count(*) as "P"
+from phone_data
+where has_nfc='True' and has_ir_blaster='True'
+group by brand_name
+order by P desc
+limit 5
+
+-- find all samsung 5g enables smartphones and find the avg price for NFC anf non NFC phone
+select has_nfc,
+count(*),
+avg(price)
+from phone_data
+where has_5g='True'  and brand_name="samsung"
+group by has_nfc
+
+
+-- find phone,name, brand of costier phone
+select brand_name,model,price
+from phone_data
+order by price desc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
