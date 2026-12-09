@@ -125,6 +125,46 @@ select brand_name,model,price
 from phone_data
 order by price desc
 
+### Use of having command
+-- find the avg prices of brand_name whose atleat 20 rows are in the data
+select brand_name,
+count(*) as 'count',
+avg(price) as 'price'
+from phone_data
+group by brand_name
+having count > 20 --- having apply operations over group 
+order by price desc
+
+
+-- find the average rating of the smartphones brands which have more than 20 phones
+select brand_name,
+count(*) as 'count',
+avg(rating) as 'rating'
+from phone_data
+group by brand_name
+having count > 20
+order by rating desc
+
+-- find the top three brands with the highest avg ram that has a refreash rate of atleat 90hz and fast charging available do not consider the brands that have less than 20phones
+select 	brand_name,
+count(*) as 'count',
+avg(ram_capacity) as 'ram',
+avg(refresh_rate) as 'hz'
+from phone_data
+where fast_charging_available=1  and refresh_rate >=90
+group by brand_name
+having count >10
+order by ram desc
+limit 3
+
+-- find the avg price of all phone brands with avg rating > 70 and number of phones more than 10 among all 5g enabled phones
+select brand_name,
+count(*) as 'count',
+ avg(rating) as 'rating'
+ from phone_data
+ where rating>70 and has_5g=True
+ group by brand_name
+ having count > 10
 
 
 
@@ -139,3 +179,40 @@ order by price desc
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+show databases
+use company_data
+show tables
+select * from phone_data
