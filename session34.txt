@@ -1,0 +1,39 @@
+-- SQL joins
+-- creating a new database
+show databases
+create database flipkart
+show databases
+use flipkart
+
+-- creating a new database
+show databases
+create database DATA
+use data
+show tables
+
+select * from `groups`
+
+-- performing cross join over users table and group table
+select *from users
+cross join groups1
+
+-- performing inner join over users table and membership table
+select * from users
+inner join membership
+
+-- performinh inner join over membership and users tables
+select * from users t1
+left join membership t2
+on t1.user_id = t2.user_id
+
+-- left join 
+select * from users t1
+right join membership t2
+on t1.user_id = t2.user_id
+	
+-- full join 
+SELECT * FROM users t1
+LEFT JOIN membership t2 ON t1.user_id = t2.user_id
+UNION
+SELECT * FROM users t1
+RIGHT JOIN membership t2 ON t1.user_id = t2.user_id;
