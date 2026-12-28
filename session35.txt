@@ -1,0 +1,41 @@
+#### USE OF SUBQUERRIES
+
+show databases
+create database session35
+show databases
+use session35
+show tables
+
+select * from movies
+
+-- find the higest rated the movie
+select score,name
+from movies
+order by score desc
+limit 1
+
+-- find number of rows
+select count(*) from movies
+
+-- finding the most rated movie using subquerry method
+select * from movies
+where score = (select max(score) from movies)
+
+--- INDEPENDENT SUBQUERRYIES
+-- find the movie with highest profit (profit = budget-gross)
+select * from movies
+select gross,budget,
+gross-budget as 'profit'
+
+from movies
+
+
+
+
+
+
+
+
+
+
+
