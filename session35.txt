@@ -15,7 +15,7 @@ order by score desc
 limit 1
 
 -- find number of rows
-select count(*) from movies
+select count(name) from movies
 
 -- finding the most rated movie using subquerry method
 select * from movies
@@ -23,11 +23,38 @@ where score = (select max(score) from movies)
 
 --- INDEPENDENT SUBQUERRYIES
 -- find the movie with highest profit (profit = budget-gross)
-select * from movies
-select gross,budget,
-gross-budget as 'profit'
-
+select name, (gross-budget) as profit
 from movies
+order by profit desc
+limit 1
+
+OR
+
+select * from movies
+where (budget-gross) = (select max(budget-gross) from movies)
+
+-- count movie above avg score movie
+select count(*) from movies
+where score > (select avg(score) from movies)
+
+-- find the higest rated movie of 2000	
+select * from movies
+where year = 2000 and score = (select max(score) from movies where year = 2000)
+
+-- find the higest rated movie whose number of votes are greater than avg(votes)
+-- first find the avg vote then filter data using tha
+
+select * from movies
+where votes > (select avg(votes) from movies)
+
+### USE OF ORDERS.csv DATA 
+
+
+
+
+
+
+
 
 
 
