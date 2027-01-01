@@ -56,16 +56,29 @@ select * from users2
 where user_id not in (select distinct(user_id) from orders)
 
 -- Find all the movies made by top 3 director(in terms of total gross income)
-
-select * from movies where
-director = ( (select director from movies order by gross desc limit 0,1) or
-director = (select director from movies order by gross desc limit 1,1) or
-director = (select director from movies order by gross desc limit 2,1) 
+--- not supported limit inside the subquerry
+select * from movies 
+where director in
+(select director
+from movies
+group by director
+order by sum(gross) desc limit 3
 )
 
+SELECT *
+FROM movies
+WHERE director IN (
+    SELECT director
+    FROM (
+        SELECT director
+        FROM movies
+        GROUP BY director
+        ORDER BY SUM(gross) DESC
+        LIMIT 3
+    ) AS top_directors
+);
 
-
-
+-- find all those movie of those actors whose filmgraphy avg rating > 8.5(take 25000 votes as the cutoff)
 
 
 

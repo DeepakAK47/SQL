@@ -14,4 +14,4 @@ A collection of SQL practice programs and MySQL notes recorded across multiple s
 | `session36.txt` | Upcoming practice | Empty |
 | `session37.txt` | Upcoming practice | Empty |
 
-42min 
+46min 
