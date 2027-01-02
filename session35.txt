@@ -78,21 +78,28 @@ WHERE director IN (
     ) AS top_directors
 );
 
--- find all those movie of those actors whose filmgraphy avg rating > 8.5(take 25000 votes as the cutoff)
+-- find all movie of those actors whose filmgraphy avg rating > 8.5(take 25000 votes as the cutoff)
+SET SESSION net_read_timeout = 600;
+SET SESSION net_write_timeout = 600;
 
+select name from movies
+where star in (
+select star from movies 
+where votes > 25000
+group by star
+having avg(score) > 8.5
+)
 
+-- find most profitable movie each year
+select * from movies 
+where (year,gross-budget) in 
+(
+select year,max(gross-budget)
+from movies
+group by year
+)
 
-
-
-
-
-
-
-
-
-
-
-
+-- find highest rated movie of each genre votes cutoff 25000
 
 
 
